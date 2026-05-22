@@ -20,11 +20,20 @@ export class UsersService {
     return this.repo.findBy({ email });
   }
 
-  update(id: number, attributes: Partial<User>) {
-    return this.repo.update(id, attributes);
+  async update(id: number, attributes: Partial<User>) {
+    const user = await this.findOne(id);
+    if (!user) {
+      throw new Error('User not found');
+    }
+    Object.assign(user, attributes);
+    return this.repo.save(user);
   }
 
-  delete(id: number) {
-    return this.repo.delete(id);
+  async delete(id: number) {
+    const user = await this.findOne(id);
+    if (!user) {
+      throw new Error('User not found');
+    }
+    return this.repo.remove(user);
   }
 }
