@@ -20,6 +20,10 @@ export class UsersService {
     return this.repo.findBy({ email });
   }
 
+  findAll() {
+    return this.repo.find();
+  }
+
   async update(id: number, attributes: Partial<User>) {
     const user = await this.findOne(id);
     if (!user) {

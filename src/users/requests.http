@@ -2,6 +2,18 @@ POST http://localhost:3000/auth/signup
 Content-Type: application/json
 
 {
-  "email": "ahmad1@gmail.com",
+  "email": "ahmad2@gmail.com",
   "password": "123456"
 }
+
+### Find a particular user by id
+GET http://localhost:3000/auth/1
+
+### Find all users with a particular email
+GET http://localhost:3000/auth/?email=ahmad1@gmail.com
+
+### Find all users
+GET http://localhost:3000/auth/all
+
+### Delete a particular user by id
+DELETE http://localhost:3000/auth/3
