@@ -1,13 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { Repository } from 'typeorm';
-import { UserEntity } from './users.entity';
+import { User } from './users.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 
 @Injectable()
 export class UsersService {
-  constructor(
-    @InjectRepository(UserEntity) private repo: Repository<UserEntity>,
-  ) {}
+  constructor(@InjectRepository(User) private repo: Repository<User>) {}
 
   create(email: string, password: string) {
     const user = this.repo.create({ email, password });
@@ -22,7 +20,7 @@ export class UsersService {
     return this.repo.findBy({ email });
   }
 
-  update(id: number, attributes: Partial<UserEntity>) {
+  update(id: number, attributes: Partial<User>) {
     return this.repo.update(id, attributes);
   }
 

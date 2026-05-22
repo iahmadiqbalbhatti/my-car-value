@@ -4,7 +4,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import { ReportsModule } from './reports/reports.module';
-import { UserEntity } from './users/users.entity';
+import { User } from './users/users.entity';
 import { ReportEntity } from './reports/reports.entity';
 import * as path from 'path';
 
@@ -13,7 +13,7 @@ import * as path from 'path';
     TypeOrmModule.forRoot({
       type: 'better-sqlite3',
       database: path.join(__dirname, '..', 'db.sqlite'),
-      entities: [UserEntity, ReportEntity],
+      entities: [User, ReportEntity],
       synchronize: true,
     }),
     UsersModule,
