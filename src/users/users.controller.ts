@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -8,17 +9,18 @@ import {
   Patch,
   Post,
   Query,
-  UseInterceptors,
+  Session,
 } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user-dto';
 import { UsersService } from './users.service';
 import { UpdateUserDto } from './dto/update-user.dto';
-import {
-  Serialize,
-  SerializeInterceptor,
-} from 'src/interceptors/serialize.interceptor';
+import { Serialize } from 'src/interceptors/serialize.interceptor';
 import { UserDto } from './dto/user.dto';
 import { AuthService } from './auth.service';
+
+interface SessionData {
+  userId?: number | null;
+}
 
 @Controller('auth')
 @Serialize(UserDto)
@@ -29,14 +31,34 @@ export class UsersController {
   ) {}
 
   @Post('/signup')
-  createUser(@Body() body: CreateUserDto) {
+  async createUser(
+    @Body() body: CreateUserDto,
+    @Session() session: SessionData,
+  ) {
     console.log(body);
-    this.authService.signup(body.email, body.password);
+    const user = await this.authService.signup(body.email, body.password);
+    session.userId = user.id;
+    return user;
+  }
+
+  @Get('/whoami')
+  async whoami(@Session() session: SessionData) {
+    if (!session.userId) {
+      throw new BadRequestException('Not signed in');
+    }
+    return this.userService.findOne(session.userId);
   }
 
   @Post('/signin')
-  signin(@Body() body: CreateUserDto) {
-    return this.authService.signin(body.email, body.password);
+  async signin(@Body() body: CreateUserDto, @Session() session: SessionData) {
+    const user = await this.authService.signin(body.email, body.password);
+    session.userId = user.id;
+    return user;
+  }
+
+  @Post('/signout')
+  signout(@Session() session: SessionData) {
+    session.userId = null;
   }
 
   @Get('/all')

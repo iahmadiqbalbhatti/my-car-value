@@ -33,16 +33,17 @@ export class AuthService {
 
   async signin(email: string, password: string) {
     // Find the user by email
-    const user = await this.usersService.find(email);
-    if (!user) {
+    const users = await this.usersService.find(email);
+    if (!users || users.length === 0) {
       throw new BadRequestException('User Email does not exist');
     }
 
-    const [storedHash, salt] = user[0].password.split('.');
+    const user = users[0];
+    const [storedHash, salt] = user.password.split('.');
     const hash = (await scrypt(password, salt, 32)) as Buffer;
     if (storedHash !== hash.toString('hex')) {
       throw new BadRequestException('Invalid password');
     }
-    return user[0];
+    return user;
   }
 }

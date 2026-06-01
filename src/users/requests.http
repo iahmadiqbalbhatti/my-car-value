@@ -3,7 +3,7 @@ POST http://localhost:3000/auth/signup
 Content-Type: application/json
 
 {
-  "email": "ahmad4@gmail.com",
+  "email": "ahmad3@gmail.com",
   "password": "123456789"
 }
 
@@ -13,9 +13,15 @@ POST http://localhost:3000/auth/signin
 Content-Type: application/json
 
 {
-  "email": "ahmad4@gmail.com",
+  "email": "ahmad3@gmail.com",
   "password": "123456789"
 }
+
+### Get the currently signed in user
+GET http://localhost:3000/auth/whoami
+
+### Sign out the currently signed in user
+POST http://localhost:3000/auth/signout
 
 ### Find a particular user by id
 GET http://localhost:3000/auth/1
