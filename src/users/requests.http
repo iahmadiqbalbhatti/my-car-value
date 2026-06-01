@@ -1,9 +1,20 @@
+## Create a new user with signup route
 POST http://localhost:3000/auth/signup
 Content-Type: application/json
 
 {
-  "email": "ahmad2@gmail.com",
-  "password": "123456"
+  "email": "ahmad4@gmail.com",
+  "password": "123456789"
+}
+
+### Sign in with the created user
+
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+  "email": "ahmad4@gmail.com",
+  "password": "123456789"
 }
 
 ### Find a particular user by id
